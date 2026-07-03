@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ランダムポケモン図鑑</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+  </div>
+
+  <main class="app">
+    <header class="app-head">
+      <h1 class="app-title">🔴 ランダムポケモン図鑑</h1>
+      <p class="app-sub">ボタンを押すと、ポケモンがランダムで登場します</p>
+    </header>
+
+    <section id="card" class="card is-empty" aria-live="polite">
+      <!-- 初期表示 -->
+      <div id="empty" class="empty">
+        <div class="pokeball">
+          <span class="pokeball-btn"></span>
+        </div>
+        <p>下のボタンを押してみよう！</p>
+      </div>
+
+      <!-- ローディング -->
+      <div id="loading" class="loading hidden">
+        <div class="pokeball spin">
+          <span class="pokeball-btn"></span>
+        </div>
+        <p>ポケモンをさがしています…</p>
+      </div>
+
+      <!-- エラー -->
+      <div id="error" class="error hidden">
+        <p>😵 うまく読み込めませんでした。</p>
+        <p class="error-sub">もう一度お試しください。</p>
+      </div>
+
+      <!-- ポケモン表示 -->
+      <article id="pokemon" class="pokemon hidden">
+        <div class="dex-no" id="dex-no">#0000</div>
+        <div class="artwork-wrap">
+          <img id="artwork" class="artwork" alt="" />
+        </div>
+        <h2 class="name">
+          <span id="name-ja" class="name-ja"></span>
+          <span id="name-en" class="name-en"></span>
+        </h2>
+        <div id="types" class="types"></div>
+
+        <div class="meta">
+          <div class="meta-item">
+            <span class="meta-label">高さ</span>
+            <span id="height" class="meta-value">-</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">重さ</span>
+            <span id="weight" class="meta-value">-</span>
+          </div>
+        </div>
+
+        <p id="flavor" class="flavor"></p>
+
+        <div id="stats" class="stats"></div>
+      </article>
+    </section>
+
+    <button id="draw-btn" class="draw-btn" type="button">
+      ランダムで表示
+    </button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

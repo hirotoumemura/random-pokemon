@@ -1,0 +1,9 @@
+# Claude Code / local tooling
+.claude/
+
+# Vercel
+.vercel/
+
+# OS
+.DS_Store
+Thumbs.db
